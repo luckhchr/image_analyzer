@@ -2,7 +2,7 @@
 
 A web-based image analysis workbench for **colour- and appearance-based performance
 testing**, built around the workflows used in IEC cooking-appliance testing
-(IEC 60350-1, IEC 63350) — but useful anywhere a camera has to produce trustworthy,
+(IEC 60350, IEC 63350) — but useful anywhere a camera has to produce trustworthy,
 repeatable colour numbers.
 
 Upload a picture (or point the app at a fixed rig), calibrate the camera against a
