@@ -1,0 +1,28 @@
+# Web Framework
+fastapi==0.139.0
+uvicorn[standard]==0.50.2
+python-multipart==0.0.32
+
+# Authentication
+bcrypt==5.0.0
+
+# Image Processing
+opencv-python-headless==5.0.0.93
+Pillow==12.3.0
+numpy==2.5.1
+
+# AI Segmentation (ONNX inference — runtime only, no PyTorch needed)
+onnxruntime==1.20.0
+
+# Utilities
+pydantic==2.13.4
+pyyaml==6.0.3
+aiofiles==25.1.0
+
+# Report Generation (HTML only — PDF via browser print)
+jinja2==3.1.6
+
+# Testing
+pytest==9.1.1
+pytest-asyncio==1.4.0
+httpx>=0.24.0,<0.29

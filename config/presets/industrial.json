@@ -1,0 +1,268 @@
+{
+      "category": "industrial",
+      "name": "Industrial Inspection Presets",
+      "description": "Presets for industrial quality control and defect detection",
+      "presets": {
+            "defect_dark": {
+                  "name": "Dark Defects",
+                  "description": "Detects dark spots, burns, or contamination (low value)",
+                   "color_space": "hsl",
+                  "lower_threshold": [
+                        0,
+                        0,
+                        0
+                  ],
+                  "upper_threshold": [
+                        180,
+                        50,
+                        80
+                  ],
+                  "min_area": 20,
+                  "max_area": 5000,
+                  "shrink_factor": 0.0,
+                  "evaluation_defaults": {
+                        "segmentation_type": "square_grid",
+                        "segment_size": {
+                              "width": 50,
+                              "height": 50
+                        },
+                        "radial_shrink": 0.0,
+                        "min_segment_area": 0,
+                        "overlay_mode": "avg_rgb",
+                        "overlay_opacity": 0.5,
+                        "show_labels": true,
+                        "overlay_label_variable": "L*",
+                        "show_corrected": false,
+                        "segment_size_unit": "mm"
+                  }
+            },
+            "defect_bright": {
+                  "name": "Bright Defects",
+                  "description": "Detects bright spots, scratches, or reflections (high value, low saturation)",
+                   "color_space": "hsl",
+                  "lower_threshold": [
+                        0,
+                        0,
+                        200
+                  ],
+                  "upper_threshold": [
+                        180,
+                        30,
+                        255
+                  ],
+                  "min_area": 10,
+                  "max_area": 3000,
+                  "shrink_factor": 0.0,
+                  "evaluation_defaults": {
+                        "segmentation_type": "square_grid",
+                        "segment_size": {
+                              "width": 50,
+                              "height": 50
+                        },
+                        "radial_shrink": 0.0,
+                        "min_segment_area": 0,
+                        "overlay_mode": "avg_rgb",
+                        "overlay_opacity": 0.5,
+                        "show_labels": true,
+                        "overlay_label_variable": "L*",
+                        "show_corrected": false,
+                        "segment_size_unit": "mm"
+                  }
+            },
+            "screw_bolt": {
+                  "name": "Metal Fasteners",
+                  "description": "Detects screws, bolts, or metallic fasteners (shiny gray)",
+                   "color_space": "hsl",
+                  "lower_threshold": [
+                        0,
+                        10,
+                        150
+                  ],
+                  "upper_threshold": [
+                        20,
+                        50,
+                        255
+                  ],
+                  "min_area": 50,
+                  "max_area": 10000,
+                  "shrink_factor": 0.0,
+                  "evaluation_defaults": {
+                        "segmentation_type": "radial_13",
+                        "segment_size": {
+                              "width": 50,
+                              "height": 50
+                        },
+                        "radial_shrink": 0.0,
+                        "min_segment_area": 0,
+                        "overlay_mode": "avg_rgb",
+                        "overlay_opacity": 0.5,
+                        "show_labels": true,
+                        "overlay_label_variable": "L*",
+                        "show_corrected": false,
+                        "segment_size_unit": "mm"
+                  }
+            },
+            "label_text": {
+                  "name": "Dark Text/Labels",
+                  "description": "Detects dark text or labels on light background",
+                   "color_space": "hsl",
+                  "lower_threshold": [
+                        0,
+                        50,
+                        20
+                  ],
+                  "upper_threshold": [
+                        180,
+                        255,
+                        100
+                  ],
+                  "min_area": 5,
+                  "max_area": 2000,
+                  "shrink_factor": 0.0,
+                  "evaluation_defaults": {
+                        "segmentation_type": "square_grid",
+                        "segment_size": {
+                              "width": 30,
+                              "height": 30
+                        },
+                        "radial_shrink": 0.0,
+                        "min_segment_area": 0,
+                        "overlay_mode": "classification",
+                        "overlay_opacity": 0.5,
+                        "show_labels": true,
+                        "overlay_label_variable": "L*",
+                        "classification_config": "default",
+                        "show_corrected": false,
+                        "segment_size_unit": "mm"
+                  }
+            },
+            "pcb_trace": {
+                  "name": "PCB Copper Traces",
+                  "description": "Detects copper traces on PCB (reddish-brown)",
+                   "color_space": "hsl",
+                  "lower_threshold": [
+                        5,
+                        30,
+                        100
+                  ],
+                  "upper_threshold": [
+                        20,
+                        150,
+                        220
+                  ],
+                  "min_area": 2,
+                  "max_area": 5000,
+                  "shrink_factor": 0.0,
+                  "evaluation_defaults": {
+                        "segmentation_type": "square_grid",
+                        "segment_size": {
+                              "width": 20,
+                              "height": 20
+                        },
+                        "radial_shrink": 0.0,
+                        "min_segment_area": 0,
+                        "overlay_mode": "avg_rgb",
+                        "overlay_opacity": 0.5,
+                        "show_labels": true,
+                        "overlay_label_variable": "L*",
+                        "show_corrected": false,
+                        "segment_size_unit": "mm"
+                  }
+            },
+            "solder_joint": {
+                  "name": "Solder Joints",
+                  "description": "Detects shiny solder joints (bright metallic)",
+                   "color_space": "hsl",
+                  "lower_threshold": [
+                        0,
+                        10,
+                        180
+                  ],
+                  "upper_threshold": [
+                        25,
+                        60,
+                        255
+                  ],
+                  "min_area": 10,
+                  "max_area": 3000,
+                  "shrink_factor": 0.0,
+                  "evaluation_defaults": {
+                        "segmentation_type": "radial_13",
+                        "segment_size": {
+                              "width": 50,
+                              "height": 50
+                        },
+                        "radial_shrink": 0.0,
+                        "min_segment_area": 0,
+                        "overlay_mode": "avg_rgb",
+                        "overlay_opacity": 0.5,
+                        "show_labels": true,
+                        "overlay_label_variable": "L*",
+                        "show_corrected": false,
+                        "segment_size_unit": "mm"
+                  }
+            },
+            "wire_insulation": {
+                  "name": "Wire Insulation",
+                  "description": "Detects colored wire insulation (high saturation)",
+                   "color_space": "hsl",
+                  "lower_threshold": [
+                        0,
+                        150,
+                        100
+                  ],
+                  "upper_threshold": [
+                        180,
+                        255,
+                        255
+                  ],
+                  "min_area": 20,
+                  "max_area": 20000,
+                  "shrink_factor": 0.0,
+                  "evaluation_defaults": {
+                        "segmentation_type": "square_grid",
+                        "segment_size": {
+                              "width": 50,
+                              "height": 50
+                        },
+                        "radial_shrink": 0.0,
+                        "min_segment_area": 0,
+                        "overlay_mode": "avg_rgb",
+                        "overlay_opacity": 0.5,
+                        "show_labels": true,
+                        "overlay_label_variable": "L*",
+                        "show_corrected": false,
+                        "segment_size_unit": "mm"
+                  }
+            },
+            "ocr_region": {
+                  "name": "High Contrast Region",
+                  "description": "Detects high contrast areas for OCR preprocessing",
+                  "color_space": "gray",
+                  "lower_threshold": [
+                        0
+                  ],
+                  "upper_threshold": [
+                        100
+                  ],
+                  "min_area": 50,
+                  "max_area": 50000,
+                  "shrink_factor": 0.0,
+                  "evaluation_defaults": {
+                        "segmentation_type": "square_grid",
+                        "segment_size": {
+                              "width": 50,
+                              "height": 50
+                        },
+                        "radial_shrink": 0.0,
+                        "min_segment_area": 0,
+                        "overlay_mode": "avg_rgb",
+                        "overlay_opacity": 0.5,
+                        "show_labels": true,
+                        "overlay_label_variable": "L*",
+                        "show_corrected": false,
+                        "segment_size_unit": "mm"
+                  }
+            }
+      }
+}

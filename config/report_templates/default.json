@@ -1,0 +1,86 @@
+{
+  "id": "default",
+  "name": "Standard Inspection Report",
+  "description": "Default report with test data, images, statistics, and cross-group comparison.",
+  "sections": [
+    {
+      "type": "testdata",
+      "title": "Test Information",
+      "visible": true,
+      "fields": [
+        "date",
+        "names",
+        "operator",
+        "device",
+        "test_type",
+        "lut_info",
+        "lut_age_days"
+      ]
+    },
+    {
+      "type": "thumbnails",
+      "title": "Thumbnails",
+      "visible": true,
+      "variants": [
+        "original",
+        "evaluated_unlabeled"
+      ],
+      "thumbnailSize": 450
+    },
+    {
+      "type": "statistics",
+      "title": "Statistics",
+      "visible": true,
+      "variables": [
+        "L*",
+        "classification"
+      ],
+      "derivedExpressions": [
+        {
+          "id": "deviation",
+          "label": "Deviation from Mean",
+          "expression": "max - mean"
+        },
+        {
+          "id": "spread",
+          "label": "Spread (p95-p5)",
+          "expression": "p95 - p5"
+        }
+      ],
+      "scope": "both",
+      "percentiles": [
+        "p5",
+        "p25",
+        "p75",
+        "p95"
+      ]
+    },
+    {
+      "type": "comparison",
+      "title": "Cross-Group Comparison",
+      "visible": true,
+      "groupingKeys": [
+        "side",
+        "tray"
+      ],
+      "variables": [
+        "L*",
+        "classification"
+      ],
+      "chartType": "table"
+    },
+    {
+      "type": "images",
+      "title": "High Resolution Images",
+      "visible": true,
+      "variants": [
+        "original",
+        "evaluated_labeled",
+        "evaluated_unlabeled"
+      ],
+      "maxWidth": 1000,
+      "overlayFontSize": 14
+    }
+  ],
+  "pluginRef": null
+}

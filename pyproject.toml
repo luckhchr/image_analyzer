@@ -1,0 +1,36 @@
+# Tooling configuration for the repository as a whole.
+# The runtime dependencies live in requirements.txt (and
+# requirements-dev.txt for the lint/test tooling); this file only carries
+# linter settings, so `pip install -e .` is deliberately not supported.
+
+[tool.ruff]
+# Ruff is the single Python linter gate (see .pre-commit-config.yaml).
+target-version = "py312"
+line-length = 120
+extend-exclude = ["venv", "training/venv", "frontend/node_modules"]
+
+[tool.ruff.lint]
+# The selected set is what the current tree satisfies today, so the hook is a
+# regression gate rather than a wall of legacy noise. F821/F811/E9 catch real
+# bugs (undefined or redefined names, syntax errors) on every commit.
+select = [
+    "E9",   # syntax / runtime errors
+    "F",    # pyflakes (undefined names, unused variables, bad f-strings, ...)
+    "B002", # incorrect usage of unary not
+    "B006", # mutable literal default argument
+    "B020", # loop control variable overriding iterable
+    "B025", # duplicate `except` branches
+]
+ignore = [
+    # Known legacy debt, intentionally deferred (counts measured 2026-12-31 with
+    # `ruff check --select F`: 65 F401, 37 F841, 12 F541). Fix them incrementally
+    # and drop the matching line here — never add new ones.
+    "F401", # imported but unused
+    "F841", # local variable assigned but never used
+    "F541", # f-string without placeholders
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Small standalone scripts intentionally re-export/import at call time.
+"scripts/*.py" = ["E402"]
+"training/scripts/*.py" = ["E402"]

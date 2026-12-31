@@ -1,0 +1,83 @@
+# ---- Stage 1: Export SAM models to ONNX (build-only, no ML deps at runtime) ----
+FROM python:3.12-slim AS model-export
+
+WORKDIR /tmp/export
+
+# Install pinned CPU torch from the pytorch index (--index-url replaces PyPI, so
+# it must be its own step), then the remaining export deps from PyPI.
+# Pinned: torch >= 2.9 switched ONNX export to onnxscript/dynamo and breaks the
+# legacy MobileSAM export script — do not bump casually.
+RUN pip install --no-cache-dir torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cpu
+# No onnxsim (no cp312 wheel, needs cmake) and no onnxslim: graph simplification
+# previously corrupted exported detector weights, so we ship unsimplified ONNX.
+RUN pip install --no-cache-dir onnx==1.16.2 timm
+
+# git: clone MobileSAM; libgl1/libglib2.0-0: cv2 imports (mobile_sam) on slim
+RUN apt-get update && apt-get install -y --no-install-recommends git libgl1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Clone MobileSAM repo for export scripts + checkpoint
+RUN git clone --depth 1 https://github.com/ChaoningZhang/MobileSAM.git /tmp/mobilesam-src && \
+    cd /tmp/mobilesam-src && pip install --no-cache-dir -e .
+
+# Export SAM models using official MobileSAM script (plain file, no heredoc)
+COPY backend/scripts/export_models.py /tmp/export_models.py
+RUN python3 /tmp/export_models.py
+
+# ---- Stage 2: Fetch detector weights (RF-DETR, Apache-2.0) ----
+# The detector ONNX (RF-DETR) is produced offline by the training workspace
+# (training/scripts/6_export_onnx.py) or downloaded from a permissively-licensed
+# source, and published to an artifact store. This stage downloads exactly what
+# config/models.lock.json pins and verifies each file's SHA256 — unverified
+# weights never enter the image.
+# Entries without url+sha256 are skipped, so builds succeed with fewer models
+# until the manifest is filled (see THIRD-PARTY-LICENSES.md).
+FROM python:3.12-slim AS model-fetch
+
+ARG MODEL_ARTIFACT_BASE_URL=""
+WORKDIR /tmp/fetch
+
+COPY config/models.lock.json /tmp/fetch/models.lock.json
+COPY backend/scripts/fetch_models.py /tmp/fetch/fetch_models.py
+RUN mkdir -p /models && \
+    python3 /tmp/fetch/fetch_models.py --manifest /tmp/fetch/models.lock.json --out /models --base-url "${MODEL_ARTIFACT_BASE_URL}"
+
+# ---- Stage 3: Backend runtime ----
+FROM python:3.12-slim AS backend
+
+# System deps for opencv and image processing
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Install Python deps first (layer caching)
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy exported ONNX models from build stage
+RUN mkdir -p ./config/models/nanosam ./config/models/mobilenanosam
+COPY --from=model-export /tmp/export/onnx/resnet18_image_encoder.onnx \
+    ./config/models/nanosam/resnet18_image_encoder.onnx
+COPY --from=model-export /tmp/export/onnx/mobile_sam_mask_decoder.onnx \
+    ./config/models/nanosam/mobile_sam_mask_decoder.onnx
+# Same exported MobileSAM pair under the name the API registers by default
+# ("mobilenanosam" — see model_factory.register_default_models)
+COPY --from=model-export /tmp/export/onnx/resnet18_image_encoder.onnx \
+    ./config/models/mobilenanosam/mobile_sam_image_encoder.onnx
+COPY --from=model-export /tmp/export/onnx/mobile_sam_mask_decoder.onnx \
+    ./config/models/mobilenanosam/mobile_sam_mask_decoder.onnx
+
+# Copy backend source and config
+COPY backend/ ./backend/
+COPY config/ ./config/
+
+# Fetched detector weights land after config/ so they always win the merge
+COPY --from=model-fetch /models/ ./config/models/
+
+EXPOSE 8000
+
+# Run uvicorn directly (no reload in production)
+CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -1,0 +1,5 @@
+{
+  "height": 544,
+  "width": 544,
+  "_comment": "Traced graph constants in onnx-community/rfdetr_medium-ONNX accept only 544x544 despite dynamic axes"
+}

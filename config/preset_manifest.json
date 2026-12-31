@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "colors",
+      "file": "presets/colors.json",
+      "name": "Color Detection (HSL/RGB)",
+      "description": "Presets for detecting objects by color using HSL and RGB spaces"
+    },
+    {
+      "id": "industrial",
+      "file": "presets/industrial.json",
+      "name": "Industrial Inspection",
+      "description": "Presets for quality control and defect detection"
+    }
+  ],
+  "default_category": "colors",
+  "color_space_info": {
+    "hsl": {
+      "name": "HSL (Hue, Saturation, Lightness)",
+      "ranges": {
+        "hue": [0, 360],
+        "saturation": [0, 100],
+        "lightness": [0, 100]
+      },
+      "best_for": ["Color segmentation", "Object tracking by color"],
+      "advantages": ["Separates color from brightness", "Intuitive hue-based selection"]
+    },
+    "rgb": {
+      "name": "RGB (Red, Green, Blue)",
+      "ranges": {
+        "red": [0, 255],
+        "green": [0, 255],
+        "blue": [0, 255]
+      },
+      "best_for": ["Simple thresholding", "Screen captures", "Digital images"],
+      "advantages": ["Direct pixel values", "Good for high contrast colors"]
+    },
+    "lab": {
+      "name": "CIELAB (Lightness, a*, b*)",
+      "ranges": {
+        "lightness": [0, 100],
+        "a_star": [-128, 127],
+        "b_star": [-128, 127]
+      },
+      "best_for": ["Material detection", "Color difference measurement", "Perceptual uniformity"],
+      "advantages": ["Perceptually uniform", "Separates lightness from color"]
+    }
+  }
+}

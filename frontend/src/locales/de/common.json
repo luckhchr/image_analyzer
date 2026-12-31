@@ -1,0 +1,17 @@
+{
+  "app_title": "Image Analyzer",
+  "theme_toggle_light": "Zum hellen Design wechseln",
+  "theme_toggle_dark": "Zum dunklen Design wechseln",
+  "loading": "Wird geladen...",
+  "error_occurred": "Ein Fehler ist aufgetreten",
+  "back": "Zurück",
+  "done": "Fertig",
+  "save": "Speichern",
+  "cancel": "Abbrechen",
+  "delete": "Löschen",
+  "edit": "Bearbeiten",
+  "load": "Laden",
+  "close": "Schließen",
+  "apply": "Anwenden",
+  "reset": "Zurücksetzen"
+}

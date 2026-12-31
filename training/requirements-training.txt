@@ -1,0 +1,32 @@
+# Offline retraining workspace — NEVER installed into the backend runtime image.
+# Install in a dedicated venv on the NVIDIA training box:
+#   python -m venv training/venv && training/venv/bin/pip install -r training/requirements-training.txt
+#
+# License note: deliberately NO ultralytics here (AGPL-3.0 can taint fine-tuned
+# weights). The whole stack below is Apache-2.0 / BSD / MIT. The training
+# scripts hard-fail if ultralytics is importable (see common.refuse_agpl_tooling).
+
+torch==2.4.1
+torchvision==0.19.1
+
+# RF-DETR (RFDetrForObjectDetection)
+# are both native HF transformers architectures — one Apache-2.0 stack covers
+# both detectors we ship.
+transformers>=4.56
+accelerate>=0.34
+safetensors>=0.4
+
+numpy>=1.26
+opencv-python-headless>=4.10
+Pillow>=10.0
+PyYAML>=6.0
+
+# ONNX export + validation (keep in step with the runtime: onnxruntime 1.20.x)
+onnx==1.16.2
+onnxruntime==1.20.0
+
+# Optional: MobileSAM decoder fine-tuning (5_refine_decoder.py) — clone
+# https://github.com/ChaoningZhang/MobileSAM (Apache-2.0) and:
+#   pip install -e /path/to/MobileSAM
+# (it also needs timm, pulled in automatically)
+timm

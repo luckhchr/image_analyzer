@@ -1,0 +1,50 @@
+# Commit-time checks. Install once per clone:
+#
+#   pip install -r requirements-dev.txt
+#   pre-commit install
+#
+# Run against the whole tree with: pre-commit run --all-files
+#
+# Scope note: the rules are deliberately narrow enough that the current tree passes,
+# so the hooks act as a regression gate rather than a wall of legacy noise. Widening
+# them (more ruff rules, a Python formatter, an ESLint config for the frontend) is
+# tracked as cleanup, not enforced here.
+
+# Machine-written files are excluded from every hook: a fixer fighting a generator
+# only creates churn the next time the file is regenerated.
+exclude: |
+  (?x)^(
+    frontend/package-lock\.json
+    | scripts/ts_crosscheck_fixture\.json
+    | config/models/.*
+  )$
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      # The ones that are painful to undo after a push.
+      - id: detect-private-key
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+      # Structure of the JSON-on-disk configuration layer and the compose files.
+      - id: check-json
+      - id: check-yaml
+        args: ["--allow-multiple-documents"]
+      - id: check-toml
+      # Whitespace hygiene.
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+      - id: end-of-file-fixer
+        # The Jinja report template's trailing bytes are part of the rendered output.
+        exclude: \.j2$
+      - id: trailing-whitespace
+      # Left-over debugger calls in committed code.
+      - id: debug-statements
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: ["--fix"]

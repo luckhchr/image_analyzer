@@ -1,0 +1,19 @@
+{
+  "heading_segmentation_config": "Segmentation Configuration",
+  "label_seg_type": "Segmentation Type:",
+  "seg_type_square_grid": "Square Grid",
+  "seg_type_radial_13": "Radial 13-Segment (1 center + 4 middle + 8 outer)",
+  "seg_type_circle_spot": "Circle Spot (handheld probe)",
+  "seg_type_diametral_lines": "Diametral Lines",
+  "label_seg_width": "Segment Width:",
+  "label_seg_height": "Segment Height:",
+  "label_radial_shrink": "Radial Shrink: {{value}}%",
+  "label_line_count": "Line Count:",
+  "label_angle_between_lines": "Angle Between Lines (°):",
+  "label_segments_per_line": "Segments/Line:",
+  "heading_color_overlay": "Color Overlay",
+  "overlay_mode_avg_rgb": "Average RGB",
+  "overlay_mode_classification": "Classification Rules",
+  "checkbox_show_labels": "Show labels",
+  "checkbox_show_outlines": "Show outlines"
+}

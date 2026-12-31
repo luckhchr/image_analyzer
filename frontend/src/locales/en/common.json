@@ -1,0 +1,17 @@
+{
+  "app_title": "Image Analyzer",
+  "theme_toggle_light": "Switch to light theme",
+  "theme_toggle_dark": "Switch to dark theme",
+  "loading": "Loading...",
+  "error_occurred": "An error occurred",
+  "back": "Back",
+  "done": "Done",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "load": "Load",
+  "close": "Close",
+  "apply": "Apply",
+  "reset": "Reset"
+}

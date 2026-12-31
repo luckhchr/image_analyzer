@@ -1,0 +1,58 @@
+{
+  "category": "colors",
+  "name": "Colors",
+  "description": "",
+  "presets": {
+    "small_cakes": {
+      "name": "Small_Cakes",
+      "description": "Small_Cakes - Custom threshold",
+      "color_space": "hsl",
+      "lower_threshold": [
+        0,
+        50,
+        30
+      ],
+      "upper_threshold": [
+        50,
+        100,
+        100
+      ],
+      "min_area": 1000,
+      "max_area": 1000000
+    },
+    "custom_1778953505406": {
+      "name": "Custom_1778953505406",
+      "description": "Custom_1778953505406 - Custom threshold",
+      "color_space": "hsl",
+      "lower_threshold": [
+        1,
+        40,
+        30
+      ],
+      "upper_threshold": [
+        40,
+        100,
+        100
+      ],
+      "min_area": 1000,
+      "max_area": 1000000
+    },
+    "custom_1778953905686": {
+      "name": "Custom_1778953905686",
+      "description": "Custom_1778953905686 - Custom threshold",
+      "color_space": "hsl",
+      "lower_threshold": [
+        1,
+        40,
+        30
+      ],
+      "upper_threshold": [
+        40,
+        100,
+        100
+      ],
+      "min_area": 1000,
+      "max_area": 1000000
+    }
+  }
+}

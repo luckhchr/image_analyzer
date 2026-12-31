@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+venv/
+.venv/
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+dist/
+build/
+
+# Data (large, not needed in image)
+data/
+training/
+
+# Local/runtime config that must never be baked into an image
+config/users.json
+config/luts/*.json
+config/report_templates/tpl_*.json
+
+# AI model weights — images get models only from the Dockerfile export stage
+config/models/**/*.onnx
+config/models/**/*.pt
+config/models/**/*.data
+*.onnx
+*.pt
+
+# Tests
+tests/
+pytest.ini
+
+# Docs
+*.md
+
+# Git
+.git/
+.gitignore
+
+# CI/CD
+.gitea/
+docker-compose*.yml
+
+# Env
+.env
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+# Development-only tooling (the runtime image installs requirements.txt only).
+#   python -m venv venv && source venv/bin/activate
+#   pip install -r requirements-dev.txt
+#   pre-commit install
+-r requirements.txt
+
+# Tests (also listed in requirements.txt so CI can install just what it needs)
+pytest==9.1.1
+pytest-asyncio==1.4.0
+httpx>=0.24.0,<0.29
+
+# Lint / commit gates — versions match the .pre-commit-config.yaml revisions
+ruff==0.17.8
+pre-commit==4.7.0

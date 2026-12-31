@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "comment": "Detector weight manifest consumed by backend/scripts/fetch_models.py (Docker model-fetch stage and local dev). Detector ONNX files are never committed; they are produced by training/scripts/6_export_onnx.py, downloaded from a permissively-licensed source, or placed locally. Fill 'url' (direct) or set 'path' relative to the MODEL_ARTIFACT_BASE_URL build arg, plus the sha256 of the published file. Entries without a url+sha256 are skipped.",
+  "models": [
+    {
+      "name": "rfdetr",
+      "target_dir": "rfdetr",
+      "file": "rf_detr.onnx",
+      "url": "https://huggingface.co/onnx-community/rfdetr_medium-ONNX/resolve/main/onnx/model.onnx",
+      "path": "rfdetr/rf_detr.onnx",
+      "sha256": "768928acf337ac86d069c9d55a929e11e563c1e1d272a3ffc9366248d66b2654",
+      "class_names_file": "class_names.json",
+      "class_names": null,
+      "license": "Apache-2.0",
+      "source": "RF-DETR medium (onnx-community/rfdetr_medium-ONNX; fine-tuned checkpoints can be exported via training/ — then swap 'url' for the artifact-store 'path')"
+    }
+  ]
+}

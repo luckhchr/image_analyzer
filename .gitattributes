@@ -1,0 +1,32 @@
+# Line endings: normalise in the index, check out LF.
+# (No tracked file currently contains CRLF, so this changes nothing today — it stops
+#  Windows contributors from committing CRLF and diffing the whole tree.)
+* text=auto eol=lf
+
+# Never run text heuristics or filters over binary payloads
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.bmp binary
+*.tif binary
+*.tiff binary
+*.pdf binary
+*.zip binary
+*.onnx binary
+*.pt binary
+*.data binary
+*.cube binary
+*.3dl binary
+*.icns binary
+*.ico binary
+
+# Generated artifacts: excluded from GitHub's language statistics and collapsed in diffs.
+# scripts/ts_crosscheck_fixture.json is a machine-written TypeScript/Python parity
+# fixture (the scripts that read it regenerate it on demand), not hand-maintained code.
+frontend/package-lock.json linguist-generated=true -diff
+scripts/ts_crosscheck_fixture.json linguist-generated=true -diff
+
+# Prose/reference notes should not count toward the language breakdown either.
+documentation/** linguist-documentation

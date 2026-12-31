@@ -1,0 +1,26 @@
+# Copy to dataset.yaml and adjust. Passed to training/scripts/4_finetune.py --config.
+#
+# The dataset lives OUTSIDE git (see training/datasets/). Annotations are COCO
+# JSON produced by 1_export_refinements.py; images stay wherever they live.
+
+name: bakery-defects        # task name → training/datasets/<name>/
+root: training/datasets/bakery-defects
+
+# Label space — the order defines class_id for the exported detector and the
+# class_names.json sidecar baked next to the ONNX.
+classes:
+  - bread
+  - croissant
+  - burnt
+  - underproof
+
+# Optional: reuse existing COCO-80 concepts by name instead of new classes.
+# merge_coco: [bread, cake]
+
+# Train/val split (deterministic, by image).
+val_frac: 0.2
+seed: 13
+
+# Minimum annotations per class before fine-tuning is allowed (guardrail below
+# the point where results are meaningful).
+min_per_class: 50

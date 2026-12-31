@@ -1,0 +1,19 @@
+{
+  "heading_segmentation_config": "Segmentierungskonfiguration",
+  "label_seg_type": "Segmentierungsart:",
+  "seg_type_square_grid": "Quadratisches Raster",
+  "seg_type_radial_13": "Radial 13-Segment (1 Mitte + 4 Mittelring + 8 Außenring)",
+  "seg_type_circle_spot": "Kreispunkt (Handsonde)",
+  "seg_type_diametral_lines": "Diametrallinien",
+  "label_seg_width": "Segmentbreite:",
+  "label_seg_height": "Segmenthöhe:",
+  "label_radial_shrink": "Radiale Verkleinerung: {{value}}%",
+  "label_line_count": "Anzahl Linien:",
+  "label_angle_between_lines": "Winkel zwischen Linien (°):",
+  "label_segments_per_line": "Segmente/Linie:",
+  "heading_color_overlay": "Farb-Overlay",
+  "overlay_mode_avg_rgb": "Durchschnitts-RGB",
+  "overlay_mode_classification": "Klassifizierungsregeln",
+  "checkbox_show_labels": "Beschriftungen anzeigen",
+  "checkbox_show_outlines": "Umrisse anzeigen"
+}

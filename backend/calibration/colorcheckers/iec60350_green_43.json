@@ -1,0 +1,519 @@
+{
+  "id": "iec60350_green_43",
+  "name": "IEC 60350 Green Shades (43)",
+  "description": "IEC 60350-1 Ed. 3.0 green shade chart, shades a1-g7 (7x7 swatch cards, b6/b7/d6/d7/f6/f7 blank). Reference: CIELAB D65 (di:8°). Values derived from the IEC SC 59K supporting document (free: https://iec.ch/sc59k/supportingdocuments); IEC copyright applies to the standards — see documentation/IEC_63350_CLASSIFICATION.md.",
+  "rows": 7,
+  "cols": 7,
+  "patch_size_mm": null,
+  "sampling_diameter_mm": 10,
+  "hue_angles_deg": [
+    130,
+    123,
+    116,
+    109,
+    102,
+    95,
+    88
+  ],
+  "blank_cells": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      1,
+      5
+    ]
+  ],
+  "patches": [
+    {
+      "id": 1,
+      "row": 0,
+      "col": 0,
+      "name": "Green a7",
+      "lab": [
+        25.0,
+        -6.4,
+        7.7
+      ]
+    },
+    {
+      "id": 2,
+      "row": 0,
+      "col": 2,
+      "name": "Green c7",
+      "lab": [
+        25.0,
+        -4.4,
+        9.0
+      ]
+    },
+    {
+      "id": 3,
+      "row": 0,
+      "col": 4,
+      "name": "Green e7",
+      "lab": [
+        25.0,
+        -2.1,
+        9.8
+      ]
+    },
+    {
+      "id": 4,
+      "row": 0,
+      "col": 6,
+      "name": "Green g7",
+      "lab": [
+        25.0,
+        0.3,
+        10.0
+      ]
+    },
+    {
+      "id": 5,
+      "row": 1,
+      "col": 0,
+      "name": "Green a6",
+      "lab": [
+        30.0,
+        -11.0,
+        13.1
+      ]
+    },
+    {
+      "id": 6,
+      "row": 1,
+      "col": 2,
+      "name": "Green c6",
+      "lab": [
+        30.0,
+        -7.5,
+        15.4
+      ]
+    },
+    {
+      "id": 7,
+      "row": 1,
+      "col": 4,
+      "name": "Green e6",
+      "lab": [
+        30.0,
+        -3.6,
+        16.8
+      ]
+    },
+    {
+      "id": 8,
+      "row": 1,
+      "col": 6,
+      "name": "Green g6",
+      "lab": [
+        30.0,
+        0.6,
+        17.1
+      ]
+    },
+    {
+      "id": 9,
+      "row": 2,
+      "col": 0,
+      "name": "Green a5",
+      "lab": [
+        35.0,
+        -15.6,
+        18.6
+      ]
+    },
+    {
+      "id": 10,
+      "row": 2,
+      "col": 1,
+      "name": "Green b5",
+      "lab": [
+        35.0,
+        -13.2,
+        20.4
+      ]
+    },
+    {
+      "id": 11,
+      "row": 2,
+      "col": 2,
+      "name": "Green c5",
+      "lab": [
+        35.0,
+        -10.7,
+        21.8
+      ]
+    },
+    {
+      "id": 12,
+      "row": 2,
+      "col": 3,
+      "name": "Green d5",
+      "lab": [
+        35.0,
+        -7.9,
+        23.0
+      ]
+    },
+    {
+      "id": 13,
+      "row": 2,
+      "col": 4,
+      "name": "Green e5",
+      "lab": [
+        35.0,
+        -5.1,
+        23.8
+      ]
+    },
+    {
+      "id": 14,
+      "row": 2,
+      "col": 5,
+      "name": "Green f5",
+      "lab": [
+        35.0,
+        -2.1,
+        24.2
+      ]
+    },
+    {
+      "id": 15,
+      "row": 2,
+      "col": 6,
+      "name": "Green g5",
+      "lab": [
+        35.0,
+        0.8,
+        24.3
+      ]
+    },
+    {
+      "id": 16,
+      "row": 3,
+      "col": 0,
+      "name": "Green a4",
+      "lab": [
+        40.0,
+        -20.2,
+        24.1
+      ]
+    },
+    {
+      "id": 17,
+      "row": 3,
+      "col": 1,
+      "name": "Green b4",
+      "lab": [
+        40.0,
+        -17.1,
+        26.4
+      ]
+    },
+    {
+      "id": 18,
+      "row": 3,
+      "col": 2,
+      "name": "Green c4",
+      "lab": [
+        40.0,
+        -13.8,
+        28.3
+      ]
+    },
+    {
+      "id": 19,
+      "row": 3,
+      "col": 3,
+      "name": "Green d4",
+      "lab": [
+        40.0,
+        -10.2,
+        29.7
+      ]
+    },
+    {
+      "id": 20,
+      "row": 3,
+      "col": 4,
+      "name": "Green e4",
+      "lab": [
+        40.0,
+        -6.5,
+        30.8
+      ]
+    },
+    {
+      "id": 21,
+      "row": 3,
+      "col": 5,
+      "name": "Green f4",
+      "lab": [
+        40.0,
+        -2.7,
+        31.3
+      ]
+    },
+    {
+      "id": 22,
+      "row": 3,
+      "col": 6,
+      "name": "Green g4",
+      "lab": [
+        40.0,
+        1.1,
+        31.4
+      ]
+    },
+    {
+      "id": 23,
+      "row": 4,
+      "col": 0,
+      "name": "Green a3",
+      "lab": [
+        45.0,
+        -24.8,
+        29.6
+      ]
+    },
+    {
+      "id": 24,
+      "row": 4,
+      "col": 1,
+      "name": "Green b3",
+      "lab": [
+        45.0,
+        -21.0,
+        32.4
+      ]
+    },
+    {
+      "id": 25,
+      "row": 4,
+      "col": 2,
+      "name": "Green c3",
+      "lab": [
+        45.0,
+        -16.9,
+        34.7
+      ]
+    },
+    {
+      "id": 26,
+      "row": 4,
+      "col": 3,
+      "name": "Green d3",
+      "lab": [
+        45.0,
+        -12.6,
+        36.5
+      ]
+    },
+    {
+      "id": 27,
+      "row": 4,
+      "col": 4,
+      "name": "Green e3",
+      "lab": [
+        45.0,
+        -8.0,
+        37.7
+      ]
+    },
+    {
+      "id": 28,
+      "row": 4,
+      "col": 5,
+      "name": "Green f3",
+      "lab": [
+        45.0,
+        -3.4,
+        38.4
+      ]
+    },
+    {
+      "id": 29,
+      "row": 4,
+      "col": 6,
+      "name": "Green g3",
+      "lab": [
+        45.0,
+        1.3,
+        38.6
+      ]
+    },
+    {
+      "id": 30,
+      "row": 5,
+      "col": 0,
+      "name": "Green a2",
+      "lab": [
+        50.0,
+        -29.4,
+        35.0
+      ]
+    },
+    {
+      "id": 31,
+      "row": 5,
+      "col": 1,
+      "name": "Green b2",
+      "lab": [
+        50.0,
+        -24.9,
+        38.3
+      ]
+    },
+    {
+      "id": 32,
+      "row": 5,
+      "col": 2,
+      "name": "Green c2",
+      "lab": [
+        50.0,
+        -20.0,
+        41.1
+      ]
+    },
+    {
+      "id": 33,
+      "row": 5,
+      "col": 3,
+      "name": "Green d2",
+      "lab": [
+        50.0,
+        -14.9,
+        43.2
+      ]
+    },
+    {
+      "id": 34,
+      "row": 5,
+      "col": 4,
+      "name": "Green e2",
+      "lab": [
+        50.0,
+        -9.5,
+        44.7
+      ]
+    },
+    {
+      "id": 35,
+      "row": 5,
+      "col": 5,
+      "name": "Green f2",
+      "lab": [
+        50.0,
+        -4.0,
+        45.6
+      ]
+    },
+    {
+      "id": 36,
+      "row": 5,
+      "col": 6,
+      "name": "Green g2",
+      "lab": [
+        50.0,
+        1.6,
+        45.7
+      ]
+    },
+    {
+      "id": 37,
+      "row": 6,
+      "col": 0,
+      "name": "Green a1",
+      "lab": [
+        55.0,
+        -34.0,
+        40.5
+      ]
+    },
+    {
+      "id": 38,
+      "row": 6,
+      "col": 1,
+      "name": "Green b1",
+      "lab": [
+        55.0,
+        -28.8,
+        44.3
+      ]
+    },
+    {
+      "id": 39,
+      "row": 6,
+      "col": 2,
+      "name": "Green c1",
+      "lab": [
+        55.0,
+        -23.2,
+        47.5
+      ]
+    },
+    {
+      "id": 40,
+      "row": 6,
+      "col": 3,
+      "name": "Green d1",
+      "lab": [
+        55.0,
+        -17.2,
+        50.0
+      ]
+    },
+    {
+      "id": 41,
+      "row": 6,
+      "col": 4,
+      "name": "Green e1",
+      "lab": [
+        55.0,
+        -11.0,
+        51.7
+      ]
+    },
+    {
+      "id": 42,
+      "row": 6,
+      "col": 5,
+      "name": "Green f1",
+      "lab": [
+        55.0,
+        -4.6,
+        52.7
+      ]
+    },
+    {
+      "id": 43,
+      "row": 6,
+      "col": 6,
+      "name": "Green g1",
+      "lab": [
+        55.0,
+        1.8,
+        52.8
+      ]
+    }
+  ]
+}

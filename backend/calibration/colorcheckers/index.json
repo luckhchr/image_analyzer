@@ -1,0 +1,28 @@
+{
+  "colorcheckers": [
+    {
+      "id": "classic_24",
+      "name": "X-Rite ColorChecker Classic",
+      "description": "Standard 24-patch ColorChecker chart (4x6 layout)",
+      "file": "classic_24.json",
+      "rows": 4,
+      "cols": 6
+    },
+    {
+      "id": "iec60350_brown_14",
+      "name": "IEC 60350 Brown Shades (14)",
+      "description": "IEC 60350-1 Ed. 3.0 brown shade chart, shades 4-17 (2x7 layout)",
+      "file": "iec60350_brown_14.json",
+      "rows": 2,
+      "cols": 7
+    },
+    {
+      "id": "iec60350_green_43",
+      "name": "IEC 60350 Green Shades (43)",
+      "description": "IEC 60350-1 Ed. 3.0 green shade chart, shades a1-g7 (7x7 layout, 6 blank cells)",
+      "file": "iec60350_green_43.json",
+      "rows": 7,
+      "cols": 7
+    }
+  ]
+}

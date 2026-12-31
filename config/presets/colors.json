@@ -1,0 +1,470 @@
+{
+  "category": "colors",
+  "name": "Color Detection Presets",
+  "description": "Presets for detecting objects by color using HSL, RGB, and LAB thresholding",
+  "presets": {
+    "small_cakes_hsl": {
+      "name": "Small Cakes (HSL)",
+      "description": "Detects Small Cakes using HSL space",
+      "color_space": "hsl",
+      "lower_threshold": [
+        0,
+        20,
+        30
+      ],
+      "upper_threshold": [
+        45,
+        100,
+        100
+      ],
+      "min_area": 1000.0,
+      "max_area": 10000000.0,
+      "shrink_factor": 0.02,
+      "inverse_shrink": false,
+      "exclude_sides": false,
+      "object_height_mm": 0.0,
+      "camera_height_mm": 0.0,
+      "camera_offset_x_mm": 0.0,
+      "camera_offset_y_mm": 0.0,
+      "detection_method": "threshold",
+      "canny_settings": {
+        "blur_kernel_size": 5,
+        "canny_threshold1": 50,
+        "canny_threshold2": 150,
+        "aperture_size": 3,
+        "morph_kernel_size": 3
+      },
+      "sam_settings": {
+        "mode": "grounded",
+        "model_name": "nanosam",
+        "text_prompt": "",
+        "confidence_threshold": 0.25,
+        "mask_threshold": 0
+      },
+      "post_processing": {
+        "shape_filter_enabled": false,
+        "min_circularity": 0.3,
+        "min_solidity": 0.5,
+        "min_extent": 0.3,
+        "hull_cleanup_enabled": false,
+        "hull_tolerance_px": 5
+      },
+      "evaluation_defaults": {
+        "segmentation_type": "radial_13",
+        "segment_size": {
+          "width": 50,
+          "height": 50
+        },
+        "segment_size_unit": "mm",
+        "radial_shrink": 0,
+        "circle_diameter": 20,
+        "circle_spacing": 50,
+        "circle_border_offset": 20,
+        "diametral_line_count": 12,
+        "diametral_angle": 15,
+        "diametral_segments_per_line": 128,
+        "min_segment_area": 892.9115405000001,
+        "min_segment_mode": "absolute",
+        "min_segment_percent": 0,
+        "evaluation_max_mp": null,
+        "lut_id": null,
+        "show_corrected": false,
+        "apply_lut_to_image": false,
+        "overlay_mode": "classification",
+        "overlay_opacity": 0.95,
+        "show_labels": true,
+        "overlay_label_variable": "Shade",
+        "overlay_show_segment_outlines": true,
+        "overlay_show_com_overlay": false,
+        "overlay_com_metric": "L*",
+        "classification_config": "IEC60350_brown_shades"
+      },
+      "pixel_config": {
+        "metric_variable": "L*",
+        "colormap_mode": "viridis",
+        "gradient_from": "#0000ff",
+        "gradient_to": "#ff0000",
+        "normalized_view": true,
+        "histogram_bins": 30,
+        "histogram_scope": "aggregated",
+        "histogram_variable": "Shade"
+      }
+    },
+    "flatcake_hsl": {
+      "name": "Flatcake (HSL)",
+      "description": "Detects Flatcake using HSL space",
+      "color_space": "hsl",
+      "lower_threshold": [
+        0,
+        20,
+        30
+      ],
+      "upper_threshold": [
+        45,
+        100,
+        100
+      ],
+      "min_area": 1000.0,
+      "max_area": 10000000.0,
+      "shrink_factor": 0.02,
+      "inverse_shrink": false,
+      "exclude_sides": false,
+      "object_height_mm": 0.0,
+      "camera_height_mm": 0.0,
+      "camera_offset_x_mm": 0.0,
+      "camera_offset_y_mm": 0.0,
+      "detection_method": "threshold",
+      "canny_settings": {
+        "blur_kernel_size": 5,
+        "canny_threshold1": 50,
+        "canny_threshold2": 150,
+        "aperture_size": 3,
+        "morph_kernel_size": 3
+      },
+      "sam_settings": {
+        "mode": "grounded",
+        "model_name": "nanosam",
+        "text_prompt": "",
+        "confidence_threshold": 0.25,
+        "mask_threshold": 0
+      },
+      "post_processing": {
+        "shape_filter_enabled": false,
+        "min_circularity": 0.3,
+        "min_solidity": 0.5,
+        "min_extent": 0.3,
+        "hull_cleanup_enabled": false,
+        "hull_tolerance_px": 5
+      },
+      "evaluation_defaults": {
+        "segmentation_type": "square_grid",
+        "segment_size": {
+          "width": 15,
+          "height": 15
+        },
+        "segment_size_unit": "mm",
+        "radial_shrink": 0,
+        "circle_diameter": 20,
+        "circle_spacing": 50,
+        "circle_border_offset": 20,
+        "diametral_line_count": 12,
+        "diametral_angle": 15,
+        "diametral_segments_per_line": 128,
+        "min_segment_area": 1785.8230810000002,
+        "min_segment_mode": "absolute",
+        "min_segment_percent": 0,
+        "evaluation_max_mp": null,
+        "lut_id": null,
+        "show_corrected": false,
+        "apply_lut_to_image": false,
+        "overlay_mode": "classification",
+        "overlay_opacity": 0.95,
+        "show_labels": true,
+        "overlay_label_variable": "Shade",
+        "overlay_show_segment_outlines": true,
+        "overlay_show_com_overlay": false,
+        "overlay_com_metric": "L*",
+        "classification_config": "IEC60350_brown_shades"
+      },
+      "pixel_config": {
+        "metric_variable": "L*",
+        "colormap_mode": "viridis",
+        "gradient_from": "#0000ff",
+        "gradient_to": "#ff0000",
+        "normalized_view": true,
+        "histogram_bins": 30,
+        "histogram_scope": "aggregated",
+        "histogram_variable": "Shade"
+      }
+    },
+    "pastry_stripes_hsl": {
+      "name": "Pastry Stripes (HSL)",
+      "description": "Detects Pastry Stripes using HSL space",
+      "color_space": "hsl",
+      "lower_threshold": [
+        0,
+        20,
+        25
+      ],
+      "upper_threshold": [
+        50,
+        100,
+        100
+      ],
+      "min_area": 1000.0,
+      "max_area": 10000000.0,
+      "shrink_factor": 0.0,
+      "inverse_shrink": false,
+      "exclude_sides": false,
+      "object_height_mm": 0.0,
+      "camera_height_mm": 0.0,
+      "camera_offset_x_mm": 0.0,
+      "camera_offset_y_mm": 0.0,
+      "detection_method": "threshold",
+      "canny_settings": {
+        "blur_kernel_size": 5,
+        "canny_threshold1": 50,
+        "canny_threshold2": 150,
+        "aperture_size": 3,
+        "morph_kernel_size": 3
+      },
+      "sam_settings": {
+        "mode": "grounded",
+        "model_name": "nanosam",
+        "text_prompt": "",
+        "confidence_threshold": 0.25,
+        "mask_threshold": 0
+      },
+      "post_processing": {
+        "shape_filter_enabled": false,
+        "min_circularity": 0.3,
+        "min_solidity": 0.5,
+        "min_extent": 0.3,
+        "hull_cleanup_enabled": false,
+        "hull_tolerance_px": 5
+      },
+      "evaluation_defaults": {
+        "segmentation_type": "circle_spot",
+        "segment_size": {
+          "width": 50,
+          "height": 50
+        },
+        "segment_size_unit": "mm",
+        "radial_shrink": 0,
+        "circle_diameter": 20,
+        "circle_spacing": 50,
+        "circle_border_offset": 20,
+        "diametral_line_count": 12,
+        "diametral_angle": 15,
+        "diametral_segments_per_line": 128,
+        "min_segment_area": 100,
+        "min_segment_mode": "absolute",
+        "min_segment_percent": 0,
+        "evaluation_max_mp": null,
+        "lut_id": null,
+        "show_corrected": false,
+        "apply_lut_to_image": false,
+        "overlay_mode": "classification",
+        "overlay_opacity": 0.5,
+        "show_labels": true,
+        "overlay_label_variable": "L*",
+        "overlay_show_segment_outlines": true,
+        "overlay_show_com_overlay": false,
+        "overlay_com_metric": "L*",
+        "classification_config": "default"
+      },
+      "pixel_config": {
+        "metric_variable": "L*",
+        "colormap_mode": "viridis",
+        "gradient_from": "#0000ff",
+        "gradient_to": "#ff0000",
+        "normalized_view": true,
+        "histogram_bins": 30,
+        "histogram_scope": "aggregated",
+        "histogram_variable": "L*"
+      }
+    },
+    "toast_hsl": {
+      "name": "Toast (HSL)",
+      "description": "Detects Toast using HSL space",
+      "color_space": "hsl",
+      "lower_threshold": [
+        0,
+        25,
+        25
+      ],
+      "upper_threshold": [
+        50,
+        100,
+        100
+      ],
+      "min_area": 1000.0,
+      "max_area": 10000000.0,
+      "shrink_factor": 0.07,
+      "inverse_shrink": false,
+      "exclude_sides": false,
+      "object_height_mm": 0.0,
+      "camera_height_mm": 0.0,
+      "camera_offset_x_mm": 0.0,
+      "camera_offset_y_mm": 0.0,
+      "detection_method": "threshold",
+      "canny_settings": {
+        "blur_kernel_size": 5,
+        "canny_threshold1": 50,
+        "canny_threshold2": 150,
+        "aperture_size": 3,
+        "morph_kernel_size": 3
+      },
+      "post_processing": {
+        "shape_filter_enabled": false,
+        "min_circularity": 0.3,
+        "min_solidity": 0.5,
+        "min_extent": 0.3,
+        "hull_cleanup_enabled": false,
+        "hull_tolerance_px": 5
+      },
+      "evaluation_defaults": {
+        "segmentation_type": "square_grid",
+        "segment_size": {
+          "width": 10,
+          "height": 10
+        },
+        "segment_size_unit": "mm",
+        "radial_shrink": 0,
+        "min_segment_area": 100,
+        "evaluation_max_mp": null,
+        "lut_id": null,
+        "show_corrected": false,
+        "overlay_mode": "classification",
+        "overlay_opacity": 0.95,
+        "show_labels": true,
+        "overlay_label_variable": "Shade",
+        "classification_config": "IEC60350_brown_shades"
+      }
+    },
+    "flourdisc_hsl": {
+      "name": "Flourdisc (HSL)",
+      "description": "Detects Flourdisc using HSL space",
+      "color_space": "hsl",
+      "lower_threshold": [
+        0,
+        10,
+        25
+      ],
+      "upper_threshold": [
+        80,
+        100,
+        100
+      ],
+      "min_area": 1000.0,
+      "max_area": 10000000.0,
+      "shrink_factor": 0.0,
+      "inverse_shrink": false,
+      "exclude_sides": false,
+      "object_height_mm": 0.0,
+      "camera_height_mm": 0.0,
+      "camera_offset_x_mm": 0.0,
+      "camera_offset_y_mm": 0.0,
+      "detection_method": "threshold",
+      "canny_settings": {
+        "blur_kernel_size": 5,
+        "canny_threshold1": 50,
+        "canny_threshold2": 150,
+        "aperture_size": 3,
+        "morph_kernel_size": 3
+      },
+      "sam_settings": {
+        "mode": "grounded",
+        "model_name": "nanosam",
+        "text_prompt": "",
+        "confidence_threshold": 0.25,
+        "mask_threshold": 0
+      },
+      "post_processing": {
+        "shape_filter_enabled": false,
+        "min_circularity": 0.3,
+        "min_solidity": 0.5,
+        "min_extent": 0.3,
+        "hull_cleanup_enabled": false,
+        "hull_tolerance_px": 5
+      },
+      "evaluation_defaults": {
+        "segmentation_type": "diametral_line",
+        "segment_size": {
+          "width": 50,
+          "height": 50
+        },
+        "segment_size_unit": "mm",
+        "radial_shrink": 0,
+        "circle_diameter": 20,
+        "circle_spacing": 50,
+        "circle_border_offset": 20,
+        "diametral_line_count": 12,
+        "diametral_angle": 15,
+        "diametral_segments_per_line": 128,
+        "min_segment_area": 0,
+        "min_segment_mode": "absolute",
+        "min_segment_percent": 0,
+        "evaluation_max_mp": null,
+        "lut_id": null,
+        "show_corrected": false,
+        "overlay_mode": "classification",
+        "overlay_opacity": 0.95,
+        "show_labels": false,
+        "overlay_label_variable": "L*",
+        "overlay_show_segment_outlines": true,
+        "overlay_show_com_overlay": true,
+        "overlay_com_metric": "L*",
+        "classification_config": "IEC60350_brown_shades"
+      },
+      "pixel_config": {
+        "metric_variable": "L*",
+        "colormap_mode": "viridis",
+        "gradient_from": "#0000ff",
+        "gradient_to": "#ff0000",
+        "normalized_view": true,
+        "histogram_bins": 30,
+        "histogram_scope": "aggregated",
+        "histogram_variable": "Shade"
+      }
+    },
+    "broccoli_hsl": {
+      "name": "Broccoli/Peas (HSL)",
+      "description": "Detects Broccoli/Peas using HSL space",
+      "color_space": "hsl",
+      "lower_threshold": [
+        70,
+        20,
+        15
+      ],
+      "upper_threshold": [
+        140,
+        100,
+        100
+      ],
+      "min_area": 1000.0,
+      "max_area": 10000000.0,
+      "shrink_factor": 0.15,
+      "inverse_shrink": false,
+      "exclude_sides": false,
+      "object_height_mm": 0.0,
+      "camera_height_mm": 0.0,
+      "camera_offset_x_mm": 0.0,
+      "camera_offset_y_mm": 0.0,
+      "detection_method": "threshold",
+      "canny_settings": {
+        "blur_kernel_size": 5,
+        "canny_threshold1": 50,
+        "canny_threshold2": 150,
+        "aperture_size": 3,
+        "morph_kernel_size": 3
+      },
+      "post_processing": {
+        "shape_filter_enabled": false,
+        "min_circularity": 0.3,
+        "min_solidity": 0.5,
+        "min_extent": 0.3,
+        "hull_cleanup_enabled": false,
+        "hull_tolerance_px": 5
+      },
+      "evaluation_defaults": {
+        "segmentation_type": "square_grid",
+        "segment_size": {
+          "width": 20,
+          "height": 20
+        },
+        "segment_size_unit": "mm",
+        "radial_shrink": 0,
+        "min_segment_area": 100,
+        "evaluation_max_mp": null,
+        "lut_id": null,
+        "show_corrected": false,
+        "overlay_mode": "classification",
+        "overlay_opacity": 0.95,
+        "show_labels": true,
+        "overlay_label_variable": "Shade",
+        "classification_config": "IEC60350_green_shades"
+      }
+    }
+  }
+}

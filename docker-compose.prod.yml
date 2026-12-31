@@ -1,0 +1,26 @@
+version: "3.8"
+
+# Production compose for TrueNAS - pulls pre-built images from registry
+services:
+  backend:
+    image: ${REGISTRY:-localhost}/image-analyzer-backend:${TAG:-latest}
+    container_name: image-analyzer-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - image-data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  frontend:
+    image: ${REGISTRY:-localhost}/image-analyzer-frontend:${TAG:-latest}
+    container_name: image-analyzer-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  image-data:

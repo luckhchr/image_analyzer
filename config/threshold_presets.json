@@ -1,0 +1,67 @@
+{
+  "presets": {
+    "red": {
+      "name": "Red Objects",
+      "description": "Detects red-colored objects using HSV color space",
+      "color_space": "hsl",
+      "lower_threshold": [0, 100, 100],
+      "upper_threshold": [15, 255, 255],
+      "min_area": 100,
+      "max_area": 1000000
+    },
+    "blue": {
+      "name": "Blue Objects",
+      "description": "Detects blue-colored objects using HSV color space",
+      "color_space": "hsl",
+      "lower_threshold": [100, 100, 100],
+      "upper_threshold": [130, 255, 255],
+      "min_area": 100,
+      "max_area": 1000000
+    },
+    "green": {
+      "name": "Green Objects",
+      "description": "Detects green-colored objects using HSV color space",
+      "color_space": "hsl",
+      "lower_threshold": [40, 100, 100],
+      "upper_threshold": [80, 255, 255],
+      "min_area": 100,
+      "max_area": 1000000
+    }
+  },
+    "default_settings": {
+      "color_space": "hsl",
+    "lower_threshold": [0, 100, 100],
+    "upper_threshold": [15, 255, 255],
+    "min_area": 100,
+    "max_area": 1000000
+  },
+    "color_space_info": {
+      "hsl": {
+        "name": "HSL (Hue, Saturation, Lightness)",
+        "ranges": {
+          "hue": [0, 360],
+          "saturation": [0, 100],
+          "lightness": [0, 100]
+        },
+        "description": "Best for color-based segmentation. Hue represents the actual color (0-360°), Saturation is color intensity (0-100%), Lightness is brightness (0-100%)."
+    },
+    "rgb": {
+      "name": "RGB (Red, Green, Blue)",
+      "ranges": {
+        "red": [0, 255],
+        "green": [0, 255],
+        "blue": [0, 255]
+      },
+      "description": "Standard color model. Good for simple thresholding but less effective for color segmentation under varying lighting."
+    },
+    "lab": {
+      "name": "CIELAB (Lightness, a*, b*)",
+      "ranges": {
+        "lightness": [0, 100],
+        "a_star": [-128, 127],
+        "b_star": [-128, 127]
+      },
+      "description": "Perceptually uniform color space. L* is lightness, a* is green-red axis, b* is blue-yellow axis. Excellent for color difference measurements."
+    }
+  }
+}

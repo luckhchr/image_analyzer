@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>{{ report_title }}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #1a1a1a;
+      line-height: 1.5;
+      background: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* ── A4 Page Container (matches PreviewPanel) ── */
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      background: #fff;
+      color: #1a1a1a;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+      border-radius: 3px;
+      padding: 10mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .report-title { font-size: 16pt; font-weight: 600; color: #1e3a5f; margin-bottom: 2px; }
+    .subtitle { font-size: 9pt; color: #6b7280; margin-bottom: 10px; }
+
+    /* ── Section titles (matches PreviewPanel sectionTitle) ── */
+    h2.section-title {
+      font-size: 12pt;
+      font-weight: 600;
+      color: #1e3a5f;
+      margin-bottom: 5px;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid #2563eb;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    /* ── Section wrapper — heading + content stay together as one unit ── */
+    .report-section {
+      margin-bottom: 10mm;
+    }
+
+    /* Inner content block keeps heading glued to its data */
+    .section-content {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* ── Meta table (matches PreviewPanel metaTable) ── */
+    .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 9pt; color: #1a1a1a; break-inside: avoid; page-break-inside: avoid; break-before: avoid; page-break-before: avoid; }
+    .meta-table td { padding: 2px 4px; vertical-align: top; }
+    .meta-table .label { color: #6b7280; font-style: italic; width: 90px; padding-top: 2px; }
+    .meta-table .value { font-weight: 500; }
+
+    /* ── Thumbnails (matches PreviewPanel: fixed thumbSize, flex rows) ── */
+    .thumbnails-row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; break-inside: avoid; page-break-inside: avoid; break-before: avoid; page-break-before: avoid; }
+    .thumb-card { text-align: center; flex-shrink: 0; break-inside: avoid; page-break-inside: avoid; }
+    .thumb-card img {
+      display: block;
+      background: #f3f4f6;
+      border-radius: 3px;
+      object-fit: cover;
+    }
+    .thumb-card .caption { font-size: 8pt; color: #6b7280; margin-top: 3px; }
+
+    /* ── Full images (matches PreviewPanel: explicit width, centered column) ── */
+    .image-block {
+      margin-bottom: 8px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      break-before: avoid;
+      page-break-before: avoid;
+    }
+    .image-block img {
+      height: auto;
+      max-height: 267mm; /* A4 height (297mm) minus margins so image never overflows a single page */
+      object-fit: contain;
+      background: #f3f4f6;
+      border-radius: 3px;
+      display: block;
+    }
+    .image-block .caption { font-size: 9pt; color: #6b7280; margin-top: 3px; }
+
+    /* ── Stats tables (matches PreviewPanel statsTable) ── */
+    table.stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+      margin-bottom: 4px;
+      color: #1a1a1a;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table.stats-table th {
+      background: #f3f4f6;
+      padding: 3px 5px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 1.5px solid #d1d5db;
+      font-size: 7pt;
+      color: #1a1a1a;
+    }
+    table.stats-table td {
+      padding: 2px 5px;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 7pt;
+      color: #1a1a1a;
+    }
+    table.stats-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* ── Object/group blocks (matches PreviewPanel) ── */
+    .obj-block { margin-bottom: 8px; break-inside: avoid; page-break-inside: avoid; break-before: avoid; page-break-before: avoid; }
+    .obj-label { font-size: 10pt; font-weight: 600; color: #374151; margin-bottom: 3px; }
+
+    /* ── Image traceability table (audit) ── */
+    .trace-table { width: 100%; border-collapse: collapse; font-size: 8pt; margin-bottom: 4px; color: #1a1a1a; break-inside: avoid; page-break-inside: avoid; }
+    .trace-table th { background: #f3f4f6; padding: 3px 5px; text-align: left; font-weight: 600; border-bottom: 1.5px solid #d1d5db; font-size: 7pt; color: #1a1a1a; }
+    .trace-table td { padding: 2px 5px; border-bottom: 1px solid #e5e7eb; font-size: 7pt; vertical-align: top; word-break: break-all; }
+    .trace-table .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 6.5pt; }
+
+    /* ── Placeholder / comparison ── */
+    .placeholder-box {
+      border: 1px dashed #d1d5db;
+      border-radius: 4px;
+      padding: 8px 12px;
+      color: #9ca3af;
+      font-style: italic;
+      font-size: 9pt;
+      text-align: center;
+    }
+
+    /* ── Footer (matches PreviewPanel) ── */
+    .footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 7pt;
+      color: #9ca3af;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ── Print bar (screen only) ── */
+    .print-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #f3f4f6;
+      padding: 10px 20px;
+      text-align: center;
+      border-bottom: 1px solid #e5e7eb;
+      z-index: 100;
+    }
+    .print-bar button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 24px;
+      font-size: 12pt;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .print-bar button:hover { background: #1d4ed8; }
+
+    /* ── Print styles ── */
+    @media print {
+      @page { size: A4 portrait; margin: 20mm; }
+      body {
+        background: none;
+        padding: 0;
+      }
+      .a4-page {
+        box-shadow: none;
+        border-radius: 0;
+        width: auto;
+        min-height: auto;
+        padding: 0;
+        display: block;
+      }
+      .print-bar { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-bar">
+    <button onclick="window.print()">Print / Save as PDF</button>
+    <span style="margin-left: 16px; font-size: 9pt; color: #6b7280;">Use browser print dialog &rarr; "Save as PDF" for best results</span>
+  </div>
+
+  <div class="a4-page">
+    <h1 class="report-title">{{ report_title }}</h1>
+    {% if report_subtitle %}<p class="subtitle">{{ report_subtitle }}</p>{% endif %}
+
+    <!-- Render sections in template-defined order -->
+    {% for sec in ordered_sections %}
+      {{ section_fragments[loop.index0]|safe }}
+    {% endfor %}
+
+    <!-- Image traceability (always rendered when source image info is available) -->
+    {% if image_meta %}
+    <div class="report-section section-traceability">
+      <div class="section-content">
+        <h2 class="section-title">Image Traceability</h2>
+        <table class="trace-table">
+          <thead>
+            <tr><th>Run</th><th>Image Name</th><th>LUT</th><th>UUID</th><th>SHA-256</th></tr>
+          </thead>
+          <tbody>
+            {% for img in image_meta %}
+            <tr>
+              <td>{{ img.label or loop.index }}</td>
+              <td>{{ img.name or '-' }}</td>
+              <td>{{ img.lutName or '-' }}</td>
+              <td class="mono">{{ img.uuid or '-' }}</td>
+              <td class="mono">{{ img.hash or '-' }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="footer">
+      <span>Generated: {{ generated_at }}</span>
+      <span>Report ID: {{ report_id }}</span>
+    </div>
+  </div>
+
+</body>
+</html>
